@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your purchase at TechStore">
+    <meta name="author" content="ICT930 Student">
+    <title>Checkout - TechStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="images/logo.png" alt="TechStore Logo" class="logo-img">
+                    <span class="logo-text">TechStore</span>
+                </div>
+                
+                <div class="nav-search">
+                    <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+                    <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+                </div>
+                
+                <div class="nav-actions">
+                    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+                    <button type="button" id="cartBtn" class="cart-btn" aria-label="Shopping cart">
+                        🛒 <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="register.html" class="btn btn-primary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <nav class="main-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1>Checkout</h1>
+                <p>Complete your purchase securely</p>
+            </section>
+
+            <!-- Checkout Progress -->
+            <section class="checkout-progress">
+                <div class="progress-steps">
+                    <div class="step active">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Billing Info</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Review Order</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Confirmation</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Checkout Content -->
+            <section class="checkout-section">
+                <div class="checkout-layout">
+                    <!-- Checkout Form -->
+                    <div class="checkout-form-container">
+                        <form id="checkoutForm" class="checkout-form" novalidate>
+                            <!-- Billing Information -->
+                            <div class="form-section">
+                                <h2>Billing Information</h2>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">First Name *</label>
+                                        <input type="text" id="firstName" name="firstName" class="form-input" 
+                                               required aria-describedby="firstName-error">
+                                        <div class="form-error" id="firstName-error"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">Last Name *</label>
+                                        <input type="text" id="lastName" name="lastName" class="form-input" 
+                                               required aria-describedby="lastName-error">
+                                        <div class="form-error" id="lastName-error"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" id="email" name="email" class="form-input" 
+                                           required aria-describedby="email-error">
+                                    <div class="form-error" id="email-error"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input" 
+                                           required aria-describedby="phone-error">
+                                    <div class="form-error" id="phone-error"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="address" class="form-label">Street Address *</label>
+                                    <input type="text" id="address" name="address" class="form-input" 
+                                           required aria-describedby="address-error">
+                                    <div class="form-error" id="address-error"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city" class="form-label">City *</label>
+                                        <input type="text" id="city" name="city" class="form-input" 
+                                               required aria-describedby="city-error">
+                                        <div class="form-error" id="city-error"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="state" class="form-label">State/Province *</label>
+                                        <input type="text" id="state" name="state" class="form-input" 
+                                               required aria-describedby="state-error">
+                                        <div class="form-error" id="state-error"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="zipCode" class="form-label">ZIP/Postal Code *</label>
+                                        <input type="text" id="zipCode" name="zipCode" class="form-input" 
+                                               required aria-describedby="zipCode-error">
+                                        <div class="form-error" id="zipCode-error"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="country" class="form-label">Country *</label>
+                                    <select id="country" name="country" class="form-input" 
+                                            required aria-describedby="country-error">
+                                        <option value="">Select Country</option>
+                                        <option value="US">United States</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="DE">Germany</option>
+                                        <option value="FR">France</option>
+                                        <option value="JP">Japan</option>
+                                    </select>
+                                    <div class="form-error" id="country-error"></div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Information -->
+                            <div class="form-section">
+                                <h2>Payment Information</h2>
+                                <div class="payment-notice">
+                                    <p><strong>Note:</strong> This is a demo checkout. No actual payment will be processed.</p>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cardNumber" class="form-label">Card Number *</label>
+                                    <input type="text" id="cardNumber" name="cardNumber" class="form-input" 
+                                           placeholder="1234 5678 9012 3456" maxlength="19"
+                                           required aria-describedby="cardNumber-error">
+                                    <div class="form-error" id="cardNumber-error"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiryDate" class="form-label">Expiry Date *</label>
+                                        <input type="text" id="expiryDate" name="expiryDate" class="form-input" 
+                                               placeholder="MM/YY" maxlength="5"
+                                               required aria-describedby="expiryDate-error">
+                                        <div class="form-error" id="expiryDate-error"></div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="cvv" class="form-label">CVV *</label>
+                                        <input type="text" id="cvv" name="cvv" class="form-input" 
+                                               placeholder="123" maxlength="4"
+                                               required aria-describedby="cvv-error">
+                                        <div class="form-error" id="cvv-error"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cardName" class="form-label">Name on Card *</label>
+                                    <input type="text" id="cardName" name="cardName" class="form-input" 
+                                           required aria-describedby="cardName-error">
+                                    <div class="form-error" id="cardName-error"></div>
+                                </div>
+                            </div>
+
+                            <!-- Order Notes -->
+                            <div class="form-section">
+                                <h2>Order Notes (Optional)</h2>
+                                <div class="form-group">
+                                    <label for="orderNotes" class="form-label">Special Instructions</label>
+                                    <textarea id="orderNotes" name="orderNotes" class="form-input" 
+                                              rows="4" placeholder="Any special delivery instructions..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="terms" name="terms" required>
+                                        <span class="checkbox-custom"></span>
+                                        I agree to the <a href="#" class="link">Terms of Service</a> and 
+                                        <a href="#" class="link">Privacy Policy</a> *
+                                    </label>
+                                    <div class="form-error" id="terms-error"></div>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+                                <a href="cart.html" class="btn btn-outline">Back to Cart</a>
+                                <button type="submit" class="btn btn-primary btn-large">
+                                    Place Order
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <aside class="checkout-sidebar">
+                        <div class="order-summary">
+                            <h3>Order Summary</h3>
+                            <div id="checkoutItems" class="checkout-items">
+                                <!-- Order items will be loaded dynamically -->
+                            </div>
+                            <div id="checkoutTotals" class="checkout-totals">
+                                <!-- Order totals will be loaded dynamically -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p>Your trusted partner for premium electronics and technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@techstore.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. ICT930 Advanced Web Development Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

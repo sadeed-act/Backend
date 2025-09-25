@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product details - TechStore">
+    <meta name="author" content="ICT930 Student">
+    <title>Product Details - TechStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="images/logo.png" alt="TechStore Logo" class="logo-img">
+                    <span class="logo-text">TechStore</span>
+                </div>
+                
+                <div class="nav-search">
+                    <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+                    <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+                </div>
+                
+                <div class="nav-actions">
+                    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+                    <button type="button" id="cartBtn" class="cart-btn" aria-label="Shopping cart">
+                        🛒 <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="register.html" class="btn btn-primary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <nav class="main-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link active">Products</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol class="breadcrumb-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li id="breadcrumbCategory">Category</li>
+                    <li id="breadcrumbProduct" aria-current="page">Product</li>
+                </ol>
+            </nav>
+
+            <!-- Product Detail -->
+            <section class="product-detail-section">
+                <div class="product-detail-layout">
+                    <!-- Product Images -->
+                    <div class="product-images">
+                        <div class="main-image-container">
+                            <div id="mainProductImage" class="main-product-image">
+                                <!-- Main image will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="image-thumbnails">
+                            <!-- Thumbnail images would go here in a real implementation -->
+                        </div>
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="product-info-section">
+                        <div class="product-header">
+                            <h1 id="productName" class="product-name">Loading...</h1>
+                            <div class="product-rating">
+                                <div class="stars">⭐⭐⭐⭐⭐</div>
+                                <span class="rating-text">(4.5/5 - 128 reviews)</span>
+                            </div>
+                        </div>
+
+                        <div class="product-pricing">
+                            <div class="price-container">
+                                <span id="productPrice" class="current-price">$0.00</span>
+                                <span class="original-price">$0.00</span>
+                                <span class="discount-badge">Save 10%</span>
+                            </div>
+                        </div>
+
+                        <div class="product-description">
+                            <h3>Description</h3>
+                            <p id="productDescription">Loading product description...</p>
+                        </div>
+
+                        <div class="product-features">
+                            <h3>Key Features</h3>
+                            <ul id="productFeatures">
+                                <!-- Features will be loaded dynamically -->
+                            </ul>
+                        </div>
+
+                        <div class="product-availability">
+                            <div class="stock-info">
+                                <span id="stockStatus" class="stock-status">In Stock</span>
+                                <span id="stockQuantity" class="stock-quantity">(25 available)</span>
+                            </div>
+                            <div class="delivery-info">
+                                <span class="delivery-text">🚚 Free delivery on orders over $100</span>
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <label for="quantitySelect" class="quantity-label">Quantity:</label>
+                                <div class="quantity-controls">
+                                    <button id="decreaseQty" class="qty-btn" aria-label="Decrease quantity">-</button>
+                                    <input type="number" id="quantitySelect" class="qty-input" value="1" min="1" max="99">
+                                    <button id="increaseQty" class="qty-btn" aria-label="Increase quantity">+</button>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button id="addToCartBtn" class="btn btn-primary btn-large">
+                                    Add to Cart
+                                </button>
+                                <button id="buyNowBtn" class="btn btn-accent btn-large">
+                                    Buy Now
+                                </button>
+                            </div>
+
+                            <div class="secondary-actions">
+                                <button id="addToWishlistBtn" class="btn btn-outline">
+                                    ❤️ Add to Wishlist
+                                </button>
+                                <button id="shareProductBtn" class="btn btn-outline">
+                                    📤 Share
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Category:</span>
+                                <span id="productCategory" class="meta-value">Electronics</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">SKU:</span>
+                                <span id="productSku" class="meta-value">SKU001</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Tags:</span>
+                                <span class="meta-value">electronics, gadgets, premium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Tabs -->
+            <section class="product-tabs-section">
+                <div class="tabs-container">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="specifications">Specifications</button>
+                        <button class="tab-btn" data-tab="reviews">Reviews (128)</button>
+                        <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <div id="specifications-tab" class="tab-panel active">
+                            <h3>Technical Specifications</h3>
+                            <div class="specs-grid" id="specificationsGrid">
+                                <!-- Specifications will be loaded here -->
+                            </div>
+                        </div>
+
+                        <div id="reviews-tab" class="tab-panel">
+                            <h3>Customer Reviews</h3>
+                            <div class="reviews-summary">
+                                <div class="rating-overview">
+                                    <div class="average-rating">
+                                        <span class="rating-number">4.5</span>
+                                        <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+                                        <span class="rating-count">Based on 128 reviews</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reviews-list">
+                                <div class="review-item">
+                                    <div class="review-header">
+                                        <div class="reviewer-name">John D.</div>
+                                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                                        <div class="review-date">2 days ago</div>
+                                    </div>
+                                    <div class="review-content">
+                                        <p>Excellent product! Exactly as described and fast shipping.</p>
+                                    </div>
+                                </div>
+                                <div class="review-item">
+                                    <div class="review-header">
+                                        <div class="reviewer-name">Sarah M.</div>
+                                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                                        <div class="review-date">1 week ago</div>
+                                    </div>
+                                    <div class="review-content">
+                                        <p>Great quality and value for money. Highly recommended!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="shipping-tab" class="tab-panel">
+                            <h3>Shipping & Returns</h3>
+                            <div class="shipping-info">
+                                <div class="info-section">
+                                    <h4>🚚 Shipping Information</h4>
+                                    <ul>
+                                        <li>Free standard shipping on orders over $100</li>
+                                        <li>Express shipping available for $9.99</li>
+                                        <li>Standard delivery: 3-5 business days</li>
+                                        <li>Express delivery: 1-2 business days</li>
+                                    </ul>
+                                </div>
+                                <div class="info-section">
+                                    <h4>↩️ Returns Policy</h4>
+                                    <ul>
+                                        <li>30-day return policy</li>
+                                        <li>Items must be in original condition</li>
+                                        <li>Free returns on defective items</li>
+                                        <li>Return shipping costs may apply</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Products -->
+            <section class="related-products-section">
+                <h2 class="section-title">Related Products</h2>
+                <div class="products-grid" id="relatedProducts">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p>Your trusted partner for premium electronics and technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@techstore.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. ICT930 Advanced Web Development Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

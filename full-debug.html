@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Debug Test</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .debug-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            background: white;
+            border: 2px solid #333;
+            padding: 10px;
+            font-size: 12px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 10000;
+        }
+        .debug-section {
+            margin: 10px 0;
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+        .error { color: red; }
+        .success { color: green; }
+        .warning { color: orange; }
+    </style>
+</head>
+<body>
+    <div class="debug-panel">
+        <h3>Debug Panel</h3>
+        <div id="debug-log"></div>
+    </div>
+
+    <main class="main-content">
+        <section class="featured-products">
+            <div class="container">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="products-grid" id="featuredProducts">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Debug logging
+        const debugLog = document.getElementById('debug-log');
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const div = document.createElement('div');
+            div.className = `debug-section ${type}`;
+            div.innerHTML = `<strong>${timestamp}:</strong> ${message}`;
+            debugLog.appendChild(div);
+            debugLog.scrollTop = debugLog.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+
+        // Override console methods to capture logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        console.log = function(...args) {
+            log(args.join(' '), 'info');
+            originalLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            log(args.join(' '), 'error');
+            originalError.apply(console, args);
+        };
+
+        console.warn = function(...args) {
+            log(args.join(' '), 'warning');
+            originalWarn.apply(console, args);
+        };
+
+        log('Debug panel initialized');
+    </script>
+
+    <script src="js/main.js"></script>
+    <script>
+        log('main.js loaded');
+        log('TechStore available: ' + !!window.TechStore);
+        if (window.TechStore) {
+            log('USE_BACKEND: ' + window.TechStore.CONFIG.USE_BACKEND);
+        }
+    </script>
+    <script src="js/products.js"></script>
+    <script>
+        log('products.js loaded');
+        log('ProductManager available: ' + !!window.ProductManager);
+    </script>
+</body>
+</html>

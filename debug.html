@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Products</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Debug Products Loading</h1>
+    
+    <div class="debug-section">
+        <h2>1. Test API Response</h2>
+        <div id="api-result"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>2. Test Product Rendering</h2>
+        <div id="products-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;"></div>
+    </div>
+    
+    <script>
+        async function debugAPI() {
+            const apiResult = document.getElementById('api-result');
+            const productsContainer = document.getElementById('products-container');
+            
+            try {
+                console.log('Testing API...');
+                apiResult.innerHTML = '<p>Loading...</p>';
+                
+                const response = await fetch('php/products.php');
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('API Response:', data);
+                
+                apiResult.innerHTML = `
+                    <div class="success">✅ API Response Successful</div>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                
+                if (data.success && data.products) {
+                    console.log('Products found:', data.products.length);
+                    
+                    // Test rendering products
+                    productsContainer.innerHTML = data.products.map(product => `
+                        <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                            <h3>${product.name}</h3>
+                            <p><strong>$${product.price}</strong></p>
+                            <p>${product.description}</p>
+                            <p><small>Category: ${product.category}</small></p>
+                            <p><small>Stock: ${product.stock}</small></p>
+                            <p><small>Featured: ${product.featured ? 'Yes' : 'No'}</small></p>
+                        </div>
+                    `).join('');
+                } else {
+                    productsContainer.innerHTML = '<p class="error">No products found in response</p>';
+                }
+                
+            } catch (error) {
+                console.error('API Error:', error);
+                apiResult.innerHTML = `
+                    <div class="error">❌ API Error</div>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        debugAPI();
+    </script>
+</body>
+</html>

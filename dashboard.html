@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your TechStore account dashboard">
+    <meta name="author" content="ICT930 Student">
+    <title>Dashboard - TechStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="images/logo.png" alt="TechStore Logo" class="logo-img">
+                    <span class="logo-text">TechStore</span>
+                </div>
+                
+                <div class="nav-search">
+                    <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+                    <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+                </div>
+                
+                <div class="nav-actions">
+                    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+                    <button type="button" id="cartBtn" class="cart-btn" aria-label="Shopping cart">
+                        🛒 <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="register.html" class="btn btn-primary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <nav class="main-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1>My Dashboard</h1>
+                <p>Manage your account and view your orders</p>
+            </section>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-section">
+                <div class="dashboard-layout">
+                    <!-- Sidebar Navigation -->
+                    <aside class="dashboard-sidebar">
+                        <nav class="dashboard-nav">
+                            <ul class="dashboard-menu">
+                                <li><a href="dashboard.html?section=profile" class="dashboard-link active" data-section="profile">👤 Profile</a></li>
+                                <li><a href="dashboard.html?section=orders" class="dashboard-link" data-section="orders">📦 Orders</a></li>
+                                <li><a href="dashboard.html?section=addresses" class="dashboard-link" data-section="addresses">📍 Addresses</a></li>
+                                <li><a href="dashboard.html?section=preferences" class="dashboard-link" data-section="preferences">⚙️ Preferences</a></li>
+                                <li><a href="dashboard.html?section=security" class="dashboard-link" data-section="security">🔒 Security</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <!-- Main Dashboard Content -->
+                    <div class="dashboard-content">
+                        <!-- Profile Section -->
+                        <div id="profile-section" class="dashboard-section-content active">
+                            <div class="section-header">
+                                <h2>Profile Information</h2>
+                                <button id="editProfileBtn" class="btn btn-outline">Edit Profile</button>
+                            </div>
+                            
+                            <div class="profile-card">
+                                <div class="profile-avatar">
+                                    <div class="avatar-placeholder">👤</div>
+                                </div>
+                                <div class="profile-info">
+                                    <h3 id="profileName">Loading...</h3>
+                                    <p id="profileEmail">Loading...</p>
+                                    <p id="profilePhone">Not provided</p>
+                                    <p class="profile-joined">Member since: <span id="profileJoined">Loading...</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Edit Profile Form (Hidden by default) -->
+                            <form id="editProfileForm" class="edit-profile-form hidden">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editFirstName" class="form-label">First Name</label>
+                                        <input type="text" id="editFirstName" name="firstName" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editLastName" class="form-label">Last Name</label>
+                                        <input type="text" id="editLastName" name="lastName" class="form-input">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editEmail" class="form-label">Email</label>
+                                    <input type="email" id="editEmail" name="email" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="editPhone" class="form-label">Phone</label>
+                                    <input type="tel" id="editPhone" name="phone" class="form-input">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" id="cancelEditBtn" class="btn btn-outline">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Orders Section -->
+                        <div id="orders-section" class="dashboard-section-content">
+                            <div class="section-header">
+                                <h2>Order History</h2>
+                            </div>
+                            
+                            <div id="ordersContainer" class="orders-container">
+                                <!-- Orders will be loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Addresses Section -->
+                        <div id="addresses-section" class="dashboard-section-content">
+                            <div class="section-header">
+                                <h2>Saved Addresses</h2>
+                                <button id="addAddressBtn" class="btn btn-primary">Add New Address</button>
+                            </div>
+                            
+                            <div id="addressesContainer" class="addresses-container">
+                                <div class="empty-state">
+                                    <p>No saved addresses yet.</p>
+                                    <button class="btn btn-primary">Add Your First Address</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Section -->
+                        <div id="preferences-section" class="dashboard-section-content">
+                            <div class="section-header">
+                                <h2>Preferences</h2>
+                            </div>
+                            
+                            <div class="preferences-card">
+                                <div class="preference-item">
+                                    <div class="preference-info">
+                                        <h4>Theme</h4>
+                                        <p>Choose your preferred color scheme</p>
+                                    </div>
+                                    <div class="preference-control">
+                                        <select id="themeSelect" class="form-input">
+                                            <option value="light">Light</option>
+                                            <option value="dark">Dark</option>
+                                            <option value="auto">Auto (System)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="preference-item">
+                                    <div class="preference-info">
+                                        <h4>Email Notifications</h4>
+                                        <p>Receive updates about your orders and promotions</p>
+                                    </div>
+                                    <div class="preference-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emailNotifications" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="preference-item">
+                                    <div class="preference-info">
+                                        <h4>Newsletter</h4>
+                                        <p>Stay updated with our latest products and offers</p>
+                                    </div>
+                                    <div class="preference-control">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="newsletter">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Section -->
+                        <div id="security-section" class="dashboard-section-content">
+                            <div class="section-header">
+                                <h2>Security Settings</h2>
+                            </div>
+                            
+                            <div class="security-card">
+                                <div class="security-item">
+                                    <div class="security-info">
+                                        <h4>Change Password</h4>
+                                        <p>Update your account password</p>
+                                    </div>
+                                    <button id="changePasswordBtn" class="btn btn-outline">Change Password</button>
+                                </div>
+                                
+                                <div class="security-item">
+                                    <div class="security-info">
+                                        <h4>Account Activity</h4>
+                                        <p>Last login: <span id="lastLogin">Loading...</span></p>
+                                    </div>
+                                    <button class="btn btn-outline">View Activity</button>
+                                </div>
+                                
+                                <div class="security-item danger">
+                                    <div class="security-info">
+                                        <h4>Delete Account</h4>
+                                        <p>Permanently delete your account and all data</p>
+                                    </div>
+                                    <button id="deleteAccountBtn" class="btn btn-danger">Delete Account</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p>Your trusted partner for premium electronics and technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@techstore.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. ICT930 Advanced Web Development Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

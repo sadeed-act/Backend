@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Products Page</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .debug-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: 2px solid #333;
+            padding: 10px;
+            font-size: 12px;
+            max-width: 300px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-info" id="debugInfo">
+        <h4>Debug Info</h4>
+        <div id="debugLog"></div>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="page-header">
+                <h1>Test Products Page</h1>
+                <p>Testing product loading on products page</p>
+            </section>
+
+            <section class="product-filters">
+                <div class="filter-row">
+                    <div class="filter-controls">
+                        <div class="category-filters">
+                            <button class="filter-btn active" data-category="all">All Products</button>
+                            <button class="filter-btn" data-category="smartphones">Smartphones</button>
+                            <button class="filter-btn" data-category="laptops">Laptops</button>
+                            <button class="filter-btn" data-category="gaming">Gaming</button>
+                            <button class="filter-btn" data-category="audio">Audio</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="products-section">
+                <div class="results-info" id="resultsInfo"></div>
+                <div class="products-grid" id="productsContainer">
+                    <!-- Products will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Debug logging
+        function debugLog(message) {
+            const log = document.getElementById('debugLog');
+            const div = document.createElement('div');
+            div.innerHTML = `${new Date().toLocaleTimeString()}: ${message}`;
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+            console.log(message);
+        }
+
+        // Override console.log to capture debug info
+        const originalLog = console.log;
+        console.log = function(...args) {
+            debugLog(args.join(' '));
+            originalLog.apply(console, args);
+        };
+
+        debugLog('Test page loaded');
+    </script>
+
+    <script src="js/main.js"></script>
+    <script>
+        debugLog('main.js loaded, TechStore available: ' + !!window.TechStore);
+    </script>
+    <script src="js/products.js"></script>
+    <script>
+        debugLog('products.js loaded');
+    </script>
+</body>
+</html>

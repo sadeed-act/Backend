@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechStore Admin Dashboard - Manage products and orders">
+    <meta name="author" content="ICT930 Student">
+    <title>Admin Dashboard - TechStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="images/logo.png" alt="TechStore Logo" class="logo-img">
+                    <span class="logo-text">TechStore Admin</span>
+                </div>
+                
+                <div class="nav-search">
+                    <input type="search" id="searchInput" placeholder="Search..." aria-label="Search">
+                    <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+                </div>
+                
+                <div class="nav-actions">
+                    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+                    <div class="auth-buttons">
+                        <a href="index.html" class="btn btn-outline">View Store</a>
+                        <button id="logoutBtn" class="btn btn-primary">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage your store products, orders, and customers</p>
+            </section>
+
+            <!-- Dashboard Stats -->
+            <section class="admin-stats">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛒</div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Navigation -->
+            <section class="admin-section">
+                <div class="admin-layout">
+                    <!-- Sidebar Navigation -->
+                    <aside class="admin-sidebar">
+                        <nav class="admin-nav">
+                            <ul class="admin-menu">
+                                <li><a href="#dashboard" class="admin-link active" data-section="dashboard">📊 Dashboard</a></li>
+                                <li><a href="#products" class="admin-link" data-section="products">📦 Products</a></li>
+                                <li><a href="#orders" class="admin-link" data-section="orders">🛒 Orders</a></li>
+                                <li><a href="#users" class="admin-link" data-section="users">👥 Users</a></li>
+                                <li><a href="#analytics" class="admin-link" data-section="analytics">📈 Analytics</a></li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <!-- Main Admin Content -->
+                    <div class="admin-content">
+                        <!-- Dashboard Overview -->
+                        <div id="dashboard-section" class="admin-section-content active">
+                            <div class="section-header">
+                                <h2>Dashboard Overview</h2>
+                            </div>
+                            
+                            <div class="dashboard-overview">
+                                <div class="overview-card">
+                                    <h3>Recent Orders</h3>
+                                    <div id="recentOrders" class="recent-orders">
+                                        <!-- Recent orders will be loaded here -->
+                                    </div>
+                                </div>
+                                
+                                <div class="overview-card">
+                                    <h3>Low Stock Products</h3>
+                                    <div id="lowStockProducts" class="low-stock-products">
+                                        <!-- Low stock products will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Products Management -->
+                        <div id="products-section" class="admin-section-content">
+                            <div class="section-header">
+                                <h2>Product Management</h2>
+                                <button id="addProductBtn" class="btn btn-primary">Add New Product</button>
+                            </div>
+                            
+                            <div class="products-table-container">
+                                <table class="admin-table" id="productsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Stock</th>
+                                            <th>Featured</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="productsTableBody">
+                                        <!-- Products will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Orders Management -->
+                        <div id="orders-section" class="admin-section-content">
+                            <div class="section-header">
+                                <h2>Order Management</h2>
+                            </div>
+                            
+                            <div class="orders-table-container">
+                                <table class="admin-table" id="ordersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Date</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersTableBody">
+                                        <!-- Orders will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Users Management -->
+                        <div id="users-section" class="admin-section-content">
+                            <div class="section-header">
+                                <h2>User Management</h2>
+                            </div>
+                            
+                            <div class="users-table-container">
+                                <table class="admin-table" id="usersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Joined</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                        <!-- Users will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Analytics -->
+                        <div id="analytics-section" class="admin-section-content">
+                            <div class="section-header">
+                                <h2>Analytics</h2>
+                            </div>
+                            
+                            <div class="analytics-content">
+                                <div class="analytics-card">
+                                    <h3>Sales Overview</h3>
+                                    <p>This section would contain sales charts and analytics in a real application.</p>
+                                    <div class="placeholder-chart">
+                                        📊 Sales Chart Placeholder
+                                    </div>
+                                </div>
+                                
+                                <div class="analytics-card">
+                                    <h3>Popular Products</h3>
+                                    <div id="popularProducts" class="popular-products">
+                                        <!-- Popular products will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Product</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="productForm" class="modal-form">
+                <div class="form-group">
+                    <label for="productName" class="form-label">Product Name *</label>
+                    <input type="text" id="productName" name="name" class="form-input" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice" class="form-label">Price *</label>
+                        <input type="number" id="productPrice" name="price" class="form-input" 
+                               step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productStock" class="form-label">Stock *</label>
+                        <input type="number" id="productStock" name="stock" class="form-input" 
+                               min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory" class="form-label">Category *</label>
+                    <select id="productCategory" name="category" class="form-input" required>
+                        <option value="">Select Category</option>
+                        <option value="smartphones">Smartphones</option>
+                        <option value="laptops">Laptops</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="audio">Audio</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription" class="form-label">Description *</label>
+                    <textarea id="productDescription" name="description" class="form-input" 
+                              rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage" class="form-label">Image URL (Optional)</label>
+                    <input type="url" id="productImage" name="image" class="form-input" 
+                           placeholder="https://example.com/image.jpg">
+                    <div class="form-help">Leave empty to show placeholder until you add images later</div>
+                    
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <h5>Image Preview:</h5>
+                        <div class="preview-container">
+                            <img id="previewImage" src="" alt="Product image preview" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                 onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                            <div class="preview-placeholder" style="display: none;">
+                                <div class="placeholder-icon">⚠️</div>
+                                <div class="placeholder-text">Image not accessible</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="productFeatured" name="featured">
+                        <span class="checkbox-custom"></span>
+                        Featured Product
+                    </label>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore Admin</h3>
+                    <p>Administrative interface for managing your e-commerce store.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">View Store</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Admin Tools</h4>
+                    <ul>
+                        <li><a href="#products">Manage Products</a></li>
+                        <li><a href="#orders">View Orders</a></li>
+                        <li><a href="#users">Manage Users</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore Admin. ICT930 Advanced Web Development Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

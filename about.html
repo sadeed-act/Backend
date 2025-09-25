@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about TechStore and our ICT930 Advanced Web Development project">
+    <meta name="author" content="ICT930 Student">
+    <title>About Us - TechStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <style>
+        /* Team Members Section Styles */
+        .team-members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .team-member {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .team-member:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            color: white;
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-member h4 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-size-lg);
+        }
+
+        .member-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .member-contributions {
+            text-align: left;
+        }
+
+        .member-contributions h5 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-base);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: var(--spacing-xs);
+        }
+
+        .member-contributions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .member-contributions li {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+            padding-left: var(--spacing-md);
+            position: relative;
+            font-size: var(--font-size-sm);
+            line-height: 1.5;
+        }
+
+        .member-contributions li::before {
+            content: '▸';
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .team-overview {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .team-overview h4 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-xl);
+        }
+
+        .team-overview p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .collaboration-highlights h5 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-base);
+        }
+
+        .collaboration-highlights ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .collaboration-highlights li {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+            padding-left: var(--spacing-md);
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .collaboration-highlights li::before {
+            content: '✓';
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Responsive Design for Team Section */
+        @media (max-width: 768px) {
+            .team-members-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .team-member {
+                padding: var(--spacing-lg);
+            }
+
+            .member-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: var(--font-size-lg);
+            }
+
+            .member-contributions li {
+                font-size: var(--font-size-xs);
+            }
+        }
+
+        /* Dark Theme Adjustments */
+        [data-theme="dark"] .team-member {
+            background-color: var(--surface);
+            border-color: var(--border);
+        }
+
+        [data-theme="dark"] .member-avatar {
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+        }
+
+        [data-theme="dark"] .team-overview {
+            background-color: var(--surface);
+            border-color: var(--border);
+        }
+
+        /* Contact Section Styles */
+        .team-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .contact-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-card h4 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-lg);
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+        }
+
+        .contact-card p strong {
+            color: var(--text-primary);
+        }
+
+        .project-links {
+            margin-top: var(--spacing-xl);
+        }
+
+        .project-links h4 {
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .project-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all var(--transition-fast);
+            text-align: center;
+            justify-content: center;
+        }
+
+        .project-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .project-link span:first-child {
+            font-size: var(--font-size-lg);
+        }
+
+        .project-link span:last-child {
+            font-weight: 500;
+        }
+
+        /* Responsive Design for Contact Section */
+        @media (max-width: 768px) {
+            .team-contact-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-link {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+                padding: var(--spacing-sm);
+            }
+        }
+
+        /* Dark Theme Adjustments for Contact Section */
+        [data-theme="dark"] .contact-card {
+            background-color: var(--surface);
+            border-color: var(--border);
+        }
+
+        [data-theme="dark"] .project-link {
+            background-color: var(--surface);
+            border-color: var(--border);
+        }
+
+        [data-theme="dark"] .project-link:hover {
+            background-color: #3b82f6;
+        }
+
+        /* Project Mode Notice Styles */
+        .project-mode-notice {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin: var(--spacing-xl) 0;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-mode-notice h3 {
+            color: white;
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-size-xl);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-mode-notice p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-size-base);
+        }
+
+        .project-mode-notice p strong {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Dark theme adjustments for project mode notice */
+        [data-theme="dark"] .project-mode-notice {
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="images/logo.png" alt="TechStore Logo" class="logo-img">
+                    <span class="logo-text">TechStore</span>
+                </div>
+                
+                <div class="nav-search">
+                    <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+                    <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+                </div>
+                
+                <div class="nav-actions">
+                    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+                    <button type="button" id="cartBtn" class="cart-btn" aria-label="Shopping cart">
+                        🛒 <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="register.html" class="btn btn-primary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <nav class="main-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1>About TechStore</h1>
+                <p>Learn about our project, team, and the technology behind this e-commerce platform</p>
+            </section>
+
+            <!-- Project Overview -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Project Overview</h2>
+                    <p>TechStore is a comprehensive e-commerce website developed as part of the ICT930 Advanced Web Development course. This project demonstrates modern frontend web development practices, responsive design principles, and user-centered design approaches. Currently, the application operates in <strong>frontend-only mode</strong> with all functionality powered by local storage for demonstration purposes.</p>
+                    
+                    <div class="project-mode-notice">
+                        <h3>🔄 Current Project Mode: Frontend-Only</h3>
+                        <p><strong>Data Storage:</strong> Local Storage (Browser-based)</p>
+                        <p><strong>Authentication:</strong> Client-side session management</p>
+                        <p><strong>Data Persistence:</strong> Browser localStorage API</p>
+                        <p><strong>Backend Integration:</strong> Ready for future implementation</p>
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>🎨 Modern Design</h3>
+                            <p>Clean, responsive interface with dark/light theme support and accessibility features</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🛒 Shopping Cart</h3>
+                            <p>Full-featured shopping cart with quantity management and localStorage persistence</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔍 Search & Filter</h3>
+                            <p>Advanced product search and filtering capabilities with real-time results</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📱 Mobile First</h3>
+                            <p>Responsive design optimized for mobile, tablet, and desktop devices</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔐 User Authentication</h3>
+                            <p>Client-side user registration and login system with localStorage persistence</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⚡ Performance</h3>
+                            <p>Optimized loading times with efficient frontend code structure</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Stack -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Technical Stack</h2>
+                    <div class="tech-stack">
+                        <div class="tech-category">
+                            <h3>Frontend Technologies (Current Implementation)</h3>
+                            <ul>
+                                <li><strong>HTML5:</strong> Semantic markup with accessibility features</li>
+                                <li><strong>CSS3:</strong> Modern styling with custom properties, Grid, Flexbox, and animations</li>
+                                <li><strong>JavaScript (ES6+):</strong> Modern JavaScript with modules, async/await, and localStorage API</li>
+                                <li><strong>Responsive Design:</strong> Mobile-first approach with CSS Grid and Flexbox</li>
+                                <li><strong>Local Storage:</strong> Browser-based data persistence for user sessions and cart data</li>
+                                <li><strong>Theme System:</strong> Dynamic theme switching with CSS custom properties</li>
+                            </ul>
+                        </div>
+                        <div class="tech-category">
+                            <h3>Backend Technologies (Future Implementation)</h3>
+                            <ul>
+                                <li><strong>PHP:</strong> Server-side scripting for dynamic functionality (ready for integration)</li>
+                                <li><strong>MySQL:</strong> Database management for user and product data (ready for integration)</li>
+                                <li><strong>Apache:</strong> Web server (XAMPP compatible)</li>
+                                <li><strong>RESTful APIs:</strong> Clean API design for data exchange (ready for integration)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Features -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Key Features Implemented</h2>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <h4>🎯 Core E-commerce Functionality</h4>
+                            <ul>
+                                <li>Product catalog with categories and search (localStorage data)</li>
+                                <li>Shopping cart with quantity management (localStorage persistence)</li>
+                                <li>User registration and authentication (client-side with localStorage)</li>
+                                <li>Checkout process with order summary (localStorage orders)</li>
+                                <li>Order history and tracking (localStorage-based)</li>
+                            </ul>
+                        </div>
+                        <div class="feature-item">
+                            <h4>🎨 User Experience</h4>
+                            <ul>
+                                <li>Dark/light theme toggle with localStorage persistence</li>
+                                <li>Smooth animations and transitions</li>
+                                <li>Toast notifications for user feedback</li>
+                                <li>Loading states and skeleton screens</li>
+                                <li>Responsive design across all devices</li>
+                            </ul>
+                        </div>
+                        <div class="feature-item">
+                            <h4>♿ Accessibility</h4>
+                            <ul>
+                                <li>WCAG compliant design</li>
+                                <li>Keyboard navigation support</li>
+                                <li>Screen reader friendly markup</li>
+                                <li>High contrast mode support</li>
+                                <li>Focus management and ARIA labels</li>
+                            </ul>
+                        </div>
+                        <div class="feature-item">
+                            <h4>💾 Data Management</h4>
+                            <ul>
+                                <li>localStorage-based data persistence</li>
+                                <li>Client-side session management</li>
+                                <li>Form validation and error handling</li>
+                                <li>Data synchronization across pages</li>
+                                <li>Graceful fallbacks for data loss</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Development Challenges -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Development Challenges & Solutions</h2>
+                    <div class="challenges-grid">
+                        <div class="challenge-card">
+                            <h4>Frontend-Only Data Management</h4>
+                            <p><strong>Challenge:</strong> Implementing a full e-commerce system without a backend database.</p>
+                            <p><strong>Solution:</strong> Utilized localStorage API for data persistence, implemented client-side session management, and created a robust data synchronization system across all pages.</p>
+                        </div>
+                        <div class="challenge-card">
+                            <h4>State Management</h4>
+                            <p><strong>Challenge:</strong> Managing application state across multiple pages without a framework.</p>
+                            <p><strong>Solution:</strong> Created a centralized state management system using localStorage and custom events for real-time data synchronization.</p>
+                        </div>
+                        <div class="challenge-card">
+                            <h4>Responsive Design</h4>
+                            <p><strong>Challenge:</strong> Creating a consistent experience across all device sizes.</p>
+                            <p><strong>Solution:</strong> Implemented mobile-first design with CSS Grid and Flexbox, extensive testing on multiple devices.</p>
+                        </div>
+                        <div class="challenge-card">
+                            <h4>Cross-browser Compatibility</h4>
+                            <p><strong>Challenge:</strong> Ensuring consistent functionality across different browsers.</p>
+                            <p><strong>Solution:</strong> Used progressive enhancement and feature detection with appropriate fallbacks for localStorage and modern CSS features.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Information -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Project Team</h2>
+                    <div class="team-info">
+                        <div class="team-members-grid">
+                            <div class="team-member">
+                                <div class="member-avatar">AJ</div>
+                                <h4>Abubakkar Javaid</h4>
+                                <p class="member-role">Frontend Developer & UI/UX Designer</p>
+                                <div class="member-contributions">
+                                    <h5>Key Contributions:</h5>
+                                    <ul>
+                                        <li>Responsive design implementation with CSS Grid and Flexbox</li>
+                                        <li>Theme system development (light/dark/high contrast modes)</li>
+                                        <li>Client-side authentication and dashboard functionality</li>
+                                        <li>Product catalog and search functionality (localStorage)</li>
+                                        <li>Mobile-first responsive design approach</li>
+                                        <li>Accessibility features and WCAG compliance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">MS</div>
+                                <h4>M Sadeed</h4>
+                                <p class="member-role">Frontend Developer & Data Management Specialist</p>
+                                <div class="member-contributions">
+                                    <h5>Key Contributions:</h5>
+                                    <ul>
+                                        <li>localStorage API implementation and data persistence</li>
+                                        <li>Client-side state management and data synchronization</li>
+                                        <li>User session management and authentication system</li>
+                                        <li>Order processing and management (localStorage-based)</li>
+                                        <li>Admin panel development (frontend-only)</li>
+                                        <li>Form validation and error handling</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="team-member">
+                                <div class="member-avatar">WG</div>
+                                <h4>Waleed Gujjar</h4>
+                                <p class="member-role">Frontend Developer & Project Coordinator</p>
+                                <div class="member-contributions">
+                                    <h5>Key Contributions:</h5>
+                                    <ul>
+                                        <li>Project architecture and frontend system integration</li>
+                                        <li>Shopping cart and checkout system (localStorage)</li>
+                                        <li>Order confirmation and tracking functionality</li>
+                                        <li>Payment system UI and frontend integration</li>
+                                        <li>Performance optimization and testing</li>
+                                        <li>Project documentation and deployment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-overview">
+                            <h4>Project Collaboration</h4>
+                            <p>This e-commerce platform was developed collaboratively by our team of three frontend developers, each bringing unique expertise to create a comprehensive and modern web application. Our collaborative approach ensured seamless integration between different frontend components, resulting in a robust and user-friendly e-commerce solution that operates entirely in the browser using localStorage for data persistence.</p>
+                            
+                            <div class="collaboration-highlights">
+                                <h5>Collaboration Highlights:</h5>
+                                <ul>
+                                    <li><strong>Frontend-First Development:</strong> Focused on creating a complete user experience without backend dependencies</li>
+                                    <li><strong>localStorage Integration:</strong> Collaborative development of data persistence and state management</li>
+                                    <li><strong>Code Review:</strong> Peer review process for quality assurance</li>
+                                    <li><strong>Version Control:</strong> Git-based collaboration with feature branching</li>
+                                    <li><strong>Testing:</strong> Comprehensive testing across different devices and browsers</li>
+                                    <li><strong>Documentation:</strong> Shared documentation and code comments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Future Enhancements -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Future Enhancements</h2>
+                    <div class="enhancements-list">
+                        <ul>
+                            <li>Payment gateway integration</li>
+                            <li>Advanced product filtering and sorting</li>
+                            <li>User reviews and ratings system</li>
+                            <li>Wishlist functionality</li>
+                            <li>Order tracking and history</li>
+                            <li>Admin dashboard with analytics</li>
+                            <li>Progressive Web App (PWA) features</li>
+                            <li>Multi-language support</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Information -->
+            <section class="about-section">
+                <div class="about-content">
+                    <h2>Contact & Feedback</h2>
+                    <div class="contact-info">
+                        <p>This project was developed as part of the ICT930 Advanced Web Development course by our collaborative team. For questions, feedback, or collaboration opportunities:</p>
+                        
+                        <div class="team-contact-grid">
+                            <div class="contact-card">
+                                <h4>Abubakkar Javaid</h4>
+                                <p><strong>Role:</strong> Frontend Developer & UI/UX Designer</p>
+                                <p><strong>Email:</strong> abubakkar.javaid@student.edu</p>
+                                <p><strong>Focus:</strong> User Interface & User Experience</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <h4>M Sadeed</h4>
+                                <p><strong>Role:</strong> Frontend Developer & Data Management Specialist</p>
+                                <p><strong>Email:</strong> m.sadeed@student.edu</p>
+                                <p><strong>Focus:</strong> localStorage & Client-side Data Management</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <h4>Waleed Gujjar</h4>
+                                <p><strong>Role:</strong> Frontend Developer & Project Coordinator</p>
+                                <p><strong>Email:</strong> waleed.gujjar@student.edu</p>
+                                <p><strong>Focus:</strong> System Integration & Project Management</p>
+                            </div>
+                        </div>
+                        
+                        <!-- <div class="project-links">
+                            <h4>Project Resources</h4>
+                            <div class="links-grid">
+                                <a href="#" class="project-link">
+                                    <span>📁</span>
+                                    <span>GitHub Repository</span>
+                                </a>
+                                <a href="#" class="project-link">
+                                    <span>📋</span>
+                                    <span>Project Documentation</span>
+                                </a>
+                                <a href="#" class="project-link">
+                                    <span>🎥</span>
+                                    <span>Demo Video</span>
+                                </a>
+                                <a href="#" class="project-link">
+                                    <span>📊</span>
+                                    <span>Technical Report</span>
+                                </a>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p>Your trusted partner for premium electronics and technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@techstore.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. ICT930 Advanced Web Development Project by Abubakkar Javaid, M Sadeed, and Waleed Gujjar.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

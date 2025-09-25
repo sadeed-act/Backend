@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order confirmation - TechStore">
+    <meta name="author" content="ICT930 Student">
+    <title>Order Confirmation - TechStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="images/logo.png" alt="TechStore Logo" class="logo-img">
+                    <span class="logo-text">TechStore</span>
+                </div>
+                
+                <div class="nav-search">
+                    <input type="search" id="searchInput" placeholder="Search products..." aria-label="Search products">
+                    <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+                </div>
+                
+                <div class="nav-actions">
+                    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+                    <button type="button" id="cartBtn" class="cart-btn" aria-label="Shopping cart">
+                        🛒 <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    <div class="auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="register.html" class="btn btn-primary">Register</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <nav class="main-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="products.html" class="nav-link">Products</a></li>
+                <li><a href="cart.html" class="nav-link">Cart</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Order Confirmation -->
+            <section class="order-confirmation-section">
+                <div class="confirmation-container">
+                    <!-- Success Header -->
+                    <div class="confirmation-header">
+                        <div class="success-icon">✅</div>
+                        <h1 class="confirmation-title">Order Confirmed!</h1>
+                        <p class="confirmation-subtitle">Thank you for your purchase. Your order has been successfully placed.</p>
+                    </div>
+
+                    <!-- Order Details -->
+                    <div class="order-details-card">
+                        <div class="order-summary-header">
+                            <h2>Order Summary</h2>
+                            <div class="order-info">
+                                <div class="order-number">
+                                    <span class="label">Order Number:</span>
+                                    <span id="orderNumber" class="value">#ORD-LOADING</span>
+                                </div>
+                                <div class="order-date">
+                                    <span class="label">Order Date:</span>
+                                    <span id="orderDate" class="value">Loading...</span>
+                                </div>
+                                <div class="order-status">
+                                    <span class="label">Status:</span>
+                                    <span class="status-badge confirmed">Confirmed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Items -->
+                        <div class="order-items-section">
+                            <h3>Items Ordered</h3>
+                            <div id="orderItems" class="order-items-list">
+                                <!-- Order items will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Order Totals -->
+                        <div class="order-totals-section">
+                            <div id="orderTotals" class="order-totals">
+                                <!-- Order totals will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="shipping-info-card">
+                        <h3>Shipping Information</h3>
+                        <div id="shippingAddress" class="shipping-address">
+                            <!-- Shipping address will be loaded here -->
+                        </div>
+                        <div class="delivery-estimate">
+                            <div class="estimate-item">
+                                <span class="estimate-label">📦 Estimated Delivery:</span>
+                                <span id="estimatedDelivery" class="estimate-value">3-5 business days</span>
+                            </div>
+                            <div class="estimate-item">
+                                <span class="estimate-label">🚚 Shipping Method:</span>
+                                <span class="estimate-value">Standard Shipping</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Next Steps -->
+                    <div class="next-steps-card">
+                        <h3>What's Next?</h3>
+                        <div class="steps-list">
+                            <div class="step-item">
+                                <div class="step-icon">📧</div>
+                                <div class="step-content">
+                                    <h4>Order Confirmation Email</h4>
+                                    <p>You'll receive a confirmation email with your order details shortly.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-icon">📦</div>
+                                <div class="step-content">
+                                    <h4>Order Processing</h4>
+                                    <p>We'll prepare your items for shipment within 1-2 business days.</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-icon">🚚</div>
+                                <div class="step-content">
+                                    <h4>Shipping Updates</h4>
+                                    <p>You'll receive tracking information once your order ships.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="confirmation-actions">
+                        <a href="products.html" class="btn btn-primary btn-large">Continue Shopping</a>
+                        <a href="dashboard.html?section=orders" class="btn btn-outline btn-large">View Order History</a>
+                        <button id="printOrderBtn" class="btn btn-outline">Print Order</button>
+                    </div>
+
+                    <!-- Support Information -->
+                    <div class="support-info">
+                        <h4>Need Help?</h4>
+                        <p>If you have any questions about your order, please contact our customer support:</p>
+                        <div class="support-contacts">
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span class="contact-text">support@techstore.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span class="contact-text">(555) 123-4567</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">💬</span>
+                                <span class="contact-text">Live Chat (9 AM - 6 PM)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechStore</h3>
+                    <p>Your trusted partner for premium electronics and technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="cart.html">Shopping Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@techstore.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. ICT930 Advanced Web Development Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/order-confirmation.js"></script>
+</body>
+</html>
